@@ -9,7 +9,7 @@
 <meta property="og:description" content="你是哪种SBTI人格？快来测测！">
 <meta property="og:image" content="https://sbti.fun/og.png">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;500;700;900&display=swap');
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{
 --bg:#0a0a0f;--bg2:#14141f;--bg3:#1e1e2e;
@@ -58,26 +58,34 @@ body{position:relative}
 .btn-next:disabled{opacity:.3;cursor:not-allowed}
 
 /* Result */
-#result{display:none;min-height:100vh;min-height:100dvh;padding:24px 20px calc(24px + env(safe-area-inset-bottom))}
-.result-wrap{max-width:420px;margin:0 auto}
-.result-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:32px 24px;text-align:center;position:relative;overflow:hidden;margin-bottom:20px}
-.result-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,107,53,.06),rgba(124,58,237,.06));pointer-events:none}
-.result-type-label{font-size:12px;color:var(--text2);letter-spacing:4px;margin-bottom:16px}
-.result-code{font-size:56px;font-weight:900;letter-spacing:-2px;background:linear-gradient(135deg,var(--accent),var(--accent2),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.1;margin-bottom:4px}
-.result-name{font-size:20px;font-weight:700;margin-bottom:20px;color:var(--text)}
-.result-desc{font-size:14px;color:var(--text2);line-height:1.8;text-align:left;margin-bottom:20px}
-.result-dims{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
-.dim-bar{background:var(--bg);border-radius:10px;padding:10px 12px}
-.dim-bar-label{font-size:11px;color:var(--text2);margin-bottom:6px;display:flex;justify-content:space-between}
-.dim-bar-track{height:4px;background:var(--bg3);border-radius:2px;overflow:hidden}
-.dim-bar-fill{height:100%;border-radius:2px;transition:width .6s}
-.result-actions{display:flex;flex-direction:column;gap:10px}
+#result{display:none;min-height:100vh;min-height:100dvh;padding:22px 14px calc(22px + env(safe-area-inset-bottom));background:#edf4ef}
+.result-wrap{max-width:430px;margin:0 auto}
+.result-block{background:#fff;border:1px solid #dce4df;border-radius:26px;padding:18px 16px;margin-bottom:14px;box-shadow:0 2px 0 rgba(0,0,0,.02)}
+.result-hero{background:#eaf3ee;border-radius:22px;padding:14px;border:1px solid #d8e4de}
+.result-hero-inner{background:#fff;border-radius:18px;padding:18px 16px 12px;text-align:center}
+.result-type-label{font-size:13px;color:#8f9d96;letter-spacing:1px;margin-bottom:8px}
+.result-name{font-size:52px;font-weight:900;line-height:1.1;color:#222a27;margin-bottom:4px}
+.result-code{font-size:32px;font-weight:800;color:#3f8d4f;line-height:1.2;margin-bottom:10px}
+.result-avatar{font-size:118px;line-height:1;filter:drop-shadow(0 8px 4px rgba(0,0,0,.05))}
+.result-quote{margin-top:14px;font-family:'Ma Shan Zheng',cursive;font-size:30px;color:#2f3a36;text-align:left}
+.result-subtitle{font-size:15px;color:#6f7c76;margin-bottom:10px}
+.result-mainline{font-size:52px;font-weight:800;line-height:1.1;color:#1f2724;margin-bottom:10px}
+.result-pill{display:inline-block;background:#e7f0e8;border:1px solid #d4e3d6;color:#4d6f57;font-size:16px;font-weight:700;border-radius:999px;padding:10px 16px;margin-bottom:10px}
+.result-summary{font-size:14px;color:#66756e;line-height:1.8}
+.result-desc-title{font-size:38px;line-height:1.1;font-family:'Ma Shan Zheng',cursive;margin-bottom:8px;color:#1f2724}
+.result-desc{font-size:15px;color:#313b38;line-height:2.02;white-space:pre-wrap}
+.result-dims{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+.dim-bar{background:#f5faf6;border-radius:12px;padding:12px;border:1px solid #e2ece5}
+.dim-bar-label{font-size:12px;color:#6f7c76;margin-bottom:8px;display:flex;justify-content:space-between}
+.dim-bar-track{height:6px;background:#dce8df;border-radius:999px;overflow:hidden}
+.dim-bar-fill{height:100%;border-radius:999px;transition:width .6s}
+.result-actions{display:flex;flex-direction:column;gap:10px;margin-top:2px}
 .btn-share{padding:14px;border-radius:14px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;border:none;width:100%;transition:all .15s}
 .btn-share:active{transform:scale(.97)}
 .btn-share.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
-.btn-share.secondary{background:var(--card);color:var(--text);border:1px solid var(--border)}
+.btn-share.secondary{background:#fff;color:#33403a;border:1px solid #d7e2db}
 .btn-share.wavelength{background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff}
-.watermark{font-size:11px;color:var(--text3);text-align:center;margin-top:16px}
+.watermark{font-size:11px;color:#95a29c;text-align:center;margin-top:14px}
 
 /* Canvas for share image */
 #shareCanvas{display:none}
@@ -127,19 +135,32 @@ body{position:relative}
 <!-- Result -->
 <div id="result">
   <div class="result-wrap">
-    <div class="result-card fade-up" id="resultCard">
-      <div class="result-type-label">你的 SBTI 人格是</div>
-      <div class="result-code" id="resCode"></div>
-      <div class="result-name" id="resName"></div>
-      <div class="result-desc" id="resDesc"></div>
+    <div class="result-block result-hero fade-up" id="resultCard">
+      <div class="result-hero-inner">
+        <div class="result-type-label">你的人格类型是：</div>
+        <div class="result-name" id="resName"></div>
+        <div class="result-code" id="resCode"></div>
+        <div class="result-avatar" id="resAvatar">🧍</div>
+      </div>
+      <div class="result-quote" id="resTagline">你以为我很有钱吗？</div>
+    </div>
+    <div class="result-block fade-up fade-up-d1">
+      <div class="result-subtitle">你的主类型</div>
+      <div class="result-mainline"><span id="resCodeMain"></span>（<span id="resNameMain"></span>）</div>
+      <div class="result-pill" id="resMeta"></div>
+      <div class="result-summary" id="resSummary"></div>
       <div class="result-dims" id="resDims"></div>
     </div>
-    <div class="result-actions fade-up fade-up-d1">
+    <div class="result-block fade-up fade-up-d2">
+      <div class="result-desc-title">该人格的简单解读</div>
+      <div class="result-desc" id="resDesc"></div>
+    </div>
+    <div class="result-actions fade-up fade-up-d3">
       <button class="btn-share primary" onclick="shareResult()">保存结果图片</button>
       <button class="btn-share wavelength" onclick="goWavelength()">去「频遇」匹配你的灵魂搭子</button>
       <button class="btn-share secondary" onclick="restart()">重新测试</button>
     </div>
-    <div class="watermark fade-up fade-up-d2">sbti.fun · 频遇 WaveLength</div>
+    <div class="watermark fade-up fade-up-d3">sbti.fun · 频遇 WaveLength</div>
   </div>
 </div>
 
@@ -192,6 +213,17 @@ IMSB:{code:'IMSB',name:'自我攻击者',color:'#ef4444',desc:'认真的吗？�
 'JOKE-R':{code:'JOKE-R',name:'小丑',color:'#ec4899',desc:'原来我们都是小丑。\n\n你是社交场上的开心果，用幽默和自嘲来化解一切尴尬。但小丑的面具背后，藏着一个不太敢被认真对待的灵魂。你怕沉默，怕冷场，怕暴露那个不够有趣的自己。\n\n你在不同人面前切换着不同的面孔，适应力极强，但也因此迷失了真正的自己。\n\n摘下面具也没关系，真正在乎你的人，不需要你一直表演。'},
 MUM:{code:'MUM',name:'妈妈',color:'#8b5cf6',desc:'或许……我可以叫你妈妈吗？\n\n你是团队里的"妈妈型"人格：操心、体贴、无微不至。朋友有事第一个找你，你也从来不会拒绝。你天生自带关怀光环，走到哪里都能让人感到安心。\n\n但你也容易在付出中迷失自己。你照顾所有人，却常常忘了问自己：我今天开心吗？\n\n记住，你不需要当所有人的妈妈。先当好自己的孩子。'},
 FAKE:{code:'FAKE',name:'伪人',color:'#64748b',desc:'你是谁？你也不太确定。\n\n你在不同场合展现出截然不同的自己，切换自如到连自己都佩服。你不是在演，你是真的"不确定哪个才是真的自己"。你的社会化程度极高，但内心深处总有一种空虚感。\n\n你擅长观察和模仿，能迅速读懂别人想看到什么，然后精准呈现。这是一种天赋，也是一种负担。\n\n也许，允许自己"不知道自己是谁"，本身就是一种诚实。'}
+};
+
+const resultStyleMeta = {
+  'ATM-er':{avatar:'💸',tagline:'你以为我很有钱吗？'},
+  SHIT:{avatar:'😤',tagline:'别装了，我一眼看穿。'},
+  DEAD:{avatar:'🪦',tagline:'先躺会儿，等会儿再卷。'},
+  SOLO:{avatar:'🫥',tagline:'我很好，只是想一个人待会。'},
+  IMSB:{avatar:'🥲',tagline:'我怎么又在怪自己了。'},
+  'JOKE-R':{avatar:'🤡',tagline:'我负责搞笑，你负责别走。'},
+  MUM:{avatar:'🫶',tagline:'没事，有我在。'},
+  FAKE:{avatar:'🎭',tagline:'我到底是哪个我？'}
 };
 
 // ===== STATE =====
@@ -320,18 +352,39 @@ function showResult(){
 
   const s = calcScores();
   const type = determineType(s);
+  renderResult(type, s);
+
+  // Save to URL hash for sharing
+  try{
+    const encoded = btoa(JSON.stringify({type,s}));
+    history.replaceState(null,'','#r='+encoded);
+  }catch(e){}
+}
+
+function renderResult(type,s){
   const r = results[type];
+  if(!r) return;
+  const styleMeta = resultStyleMeta[type] || {avatar:'🧍',tagline:'你很特别。'};
+  const dimKeys = ['trust','attach','drive','social'];
+  const hitCount = dimKeys.filter(k=>s[k]>=60).length;
+  const matchPct = Math.max(63,Math.min(93,Math.round((s.trust+s.attach+s.drive+s.social)/4)));
 
   document.getElementById('resCode').textContent = r.code;
+  document.getElementById('resCodeMain').textContent = r.code;
   document.getElementById('resName').textContent = r.name;
+  document.getElementById('resNameMain').textContent = r.name;
   document.getElementById('resDesc').textContent = r.desc;
+  document.getElementById('resAvatar').textContent = styleMeta.avatar;
+  document.getElementById('resTagline').textContent = styleMeta.tagline;
+  document.getElementById('resMeta').textContent = `匹配度 ${matchPct}% · 精准命中 ${hitCount}/4 维`;
+  document.getElementById('resSummary').textContent = '维度命中度较高，当前结果可视为你的第一人格画像。';
 
   // Dimension bars
   const dimLabels = {
-    trust:['怀疑','信任','#ff3366','#10b981'],
-    attach:['独立','依附','#3b82f6','#f59e0b'],
-    drive:['佛系','驱动','#6366f1','#ef4444'],
-    social:['封闭','开放','#64748b','#ec4899']
+    trust:['怀疑','信任','#86a392','#3f8d4f'],
+    attach:['独立','依附','#8ca4c7','#c78d54'],
+    drive:['佛系','驱动','#878cb8','#d65a5a'],
+    social:['封闭','开放','#97a5a0','#8d628c']
   };
   const dimsEl = document.getElementById('resDims');
   dimsEl.innerHTML = '';
@@ -344,12 +397,6 @@ function showResult(){
       <div class="dim-bar-track"><div class="dim-bar-fill" style="width:${v}%;background:${c}"></div></div>
     </div>`;
   }
-
-  // Save to URL hash for sharing
-  try{
-    const encoded = btoa(JSON.stringify({type,s}));
-    history.replaceState(null,'','#r='+encoded);
-  }catch(e){}
 }
 
 // ===== SHARE =====
@@ -365,72 +412,58 @@ function generateShareImage(r, s){
   const ctx = canvas.getContext('2d');
   const W=750,H=1334;
   canvas.width=W;canvas.height=H;
+  const styleMeta = resultStyleMeta[r.code] || {avatar:'🧍',tagline:'你很特别。'};
+  const matchPct = Math.max(63,Math.min(93,Math.round((s.trust+s.attach+s.drive+s.social)/4)));
+  const hitCount = ['trust','attach','drive','social'].filter(k=>s[k]>=60).length;
 
   // BG
-  ctx.fillStyle='#0a0a0f';ctx.fillRect(0,0,W,H);
-
-  // Gradient accents
-  const g1=ctx.createRadialGradient(600,100,0,600,100,300);
-  g1.addColorStop(0,'rgba(255,107,53,0.12)');g1.addColorStop(1,'transparent');
-  ctx.fillStyle=g1;ctx.fillRect(0,0,W,H);
-  const g2=ctx.createRadialGradient(150,1200,0,150,1200,250);
-  g2.addColorStop(0,'rgba(124,58,237,0.1)');g2.addColorStop(1,'transparent');
-  ctx.fillStyle=g2;ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#edf4ef';ctx.fillRect(0,0,W,H);
 
   // Card bg
-  ctx.fillStyle='#18182a';
-  roundRect(ctx,60,200,630,900,20);ctx.fill();
-  ctx.strokeStyle='#2a2a3e';ctx.lineWidth=1;
-  roundRect(ctx,60,200,630,900,20);ctx.stroke();
+  ctx.fillStyle='#ffffff';
+  roundRect(ctx,42,110,666,1110,30);ctx.fill();
+  ctx.strokeStyle='#dce4df';ctx.lineWidth=2;
+  roundRect(ctx,42,110,666,1110,30);ctx.stroke();
 
   // Label
-  ctx.fillStyle='#9a9a9a';ctx.font='400 24px "Noto Sans SC",sans-serif';
-  ctx.textAlign='center';ctx.fillText('你的 SBTI 人格是',375,280);
-
-  // Code
-  ctx.font='900 96px "Noto Sans SC",sans-serif';
-  const gradient=ctx.createLinearGradient(150,330,600,330);
-  gradient.addColorStop(0,'#ff6b35');gradient.addColorStop(0.5,'#ff3366');gradient.addColorStop(1,'#7c3aed');
-  ctx.fillStyle=gradient;ctx.fillText(r.code,375,400);
+  ctx.fillStyle='#8f9d96';ctx.font='500 30px "Noto Sans SC",sans-serif';
+  ctx.textAlign='center';ctx.fillText('你的人格类型是：',375,200);
 
   // Name
-  ctx.fillStyle='#e8e6e3';ctx.font='700 36px "Noto Sans SC",sans-serif';
-  ctx.fillText(r.name,375,460);
+  ctx.fillStyle='#1f2724';ctx.font='900 92px "Noto Sans SC",sans-serif';
+  ctx.fillText(r.name,375,310);
+
+  // Code
+  ctx.fillStyle='#3f8d4f';ctx.font='800 70px "Noto Sans SC",sans-serif';
+  ctx.fillText(r.code,375,390);
+
+  // Avatar
+  ctx.font='140px "Noto Sans SC",sans-serif';ctx.fillStyle='#28312e';
+  ctx.fillText(styleMeta.avatar,375,560);
+
+  // Tagline
+  ctx.font='58px "Ma Shan Zheng",cursive';ctx.fillStyle='#34403b';
+  ctx.fillText(styleMeta.tagline,375,650);
+
+  // Meta
+  ctx.fillStyle='#4d6f57';
+  roundRect(ctx,160,700,430,66,33);ctx.fill();
+  ctx.fillStyle='#ffffff';ctx.font='700 30px "Noto Sans SC",sans-serif';
+  ctx.fillText(`匹配度 ${matchPct}% · 命中 ${hitCount}/4 维`,375,744);
 
   // Description (wrap)
-  ctx.fillStyle='#9a9a9a';ctx.font='400 24px "Noto Sans SC",sans-serif';
+  ctx.fillStyle='#2f3a36';ctx.font='400 30px "Noto Sans SC",sans-serif';
   ctx.textAlign='left';
-  const lines = wrapText(ctx, r.desc.split('\n')[0], 540);
-  lines.slice(0,6).forEach((l,i)=>{
-    ctx.fillText(l,105,520+i*36);
+  const lines = wrapText(ctx, r.desc.split('\n')[0], 560);
+  lines.slice(0,5).forEach((l,i)=>{
+    ctx.fillText(l,95,850+i*44);
   });
-  if(lines.length>6) ctx.fillText('……',105,520+6*36);
-
-  // Dim bars
-  const dimLabels={trust:['怀疑','信任'],attach:['独立','依附'],drive:['佛系','驱动'],social:['封闭','开放']};
-  let by=800;
-  ctx.textAlign='left';
-  for(let k in dimLabels){
-    const [lo,hi]=dimLabels[k];
-    const v=s[k];
-    ctx.fillStyle='#5a5a6a';ctx.font='400 20px "Noto Sans SC",sans-serif';
-    ctx.fillText(lo,105,by);
-    ctx.textAlign='right';ctx.fillText(hi,645,by);ctx.textAlign='left';
-    // track
-    ctx.fillStyle='#1e1e2e';roundRect(ctx,105,by+8,540,6,3);ctx.fill();
-    // fill
-    ctx.fillStyle=r.color;roundRect(ctx,105,by+8,540*(v/100),6,3);ctx.fill();
-    by+=48;
-  }
+  if(lines.length>5) ctx.fillText('……',95,850+5*44);
 
   // Footer
-  ctx.fillStyle='#5a5a6a';ctx.font='400 22px "Noto Sans SC",sans-serif';
+  ctx.fillStyle='#95a29c';ctx.font='400 22px "Noto Sans SC",sans-serif';
   ctx.textAlign='center';
-  ctx.fillText('sbti.fun · 频遇 WaveLength',375,1180);
-
-  // QR hint
-  ctx.fillStyle='#3a3a4a';ctx.font='400 20px "Noto Sans SC",sans-serif';
-  ctx.fillText('扫码或访问 sbti.fun 测测你的人格',375,1220);
+  ctx.fillText('sbti.fun · 频遇 WaveLength',375,1260);
 
   // Download
   try{
@@ -493,14 +526,7 @@ function showToast(msg){
       if(d.type&&results[d.type]){
         document.getElementById('landing').style.display='none';
         document.getElementById('result').style.display='block';
-        const r=results[d.type];
-        document.getElementById('resCode').textContent=r.code;
-        document.getElementById('resName').textContent=r.name;
-        document.getElementById('resDesc').textContent=r.desc;
-        const dimLabels={trust:['怀疑','信任','#ff3366','#10b981'],attach:['独立','依附','#3b82f6','#f59e0b'],drive:['佛系','驱动','#6366f1','#ef4444'],social:['封闭','开放','#64748b','#ec4899']};
-        const dimsEl=document.getElementById('resDims');dimsEl.innerHTML='';
-        for(let k in dimLabels){const[lo,hi,clo,chi]=dimLabels[k];const v=d.s[k]||50;const c=v>50?chi:clo;
-        dimsEl.innerHTML+=`<div class="dim-bar"><div class="dim-bar-label"><span>${lo}</span><span>${hi}</span></div><div class="dim-bar-track"><div class="dim-bar-fill" style="width:${v}%;background:${c}"></div></div></div>`;}
+        renderResult(d.type,d.s||{trust:50,attach:50,drive:50,social:50});
       }
     }catch(e){}
   }
